@@ -228,7 +228,7 @@ This will:
 
 | Method | Endpoint | Description |
 |:-------|:----------|:-------------|
-| `GET` | `/healthz` | Health check endpoint |
+| `GET` | `/healthz` | Health check (anonymous): `{ "status": "ok", "version": "<API build version>" }`. Touches no dependency |
 | `GET` | `/version` | Returns ClamAV engine & database version |
 | `POST` | `/scan` | Upload a file to scan for viruses (synchronous - waits for results) |
 | `POST` | `/scan/async` | Upload a file for async scanning (returns job ID immediately) |

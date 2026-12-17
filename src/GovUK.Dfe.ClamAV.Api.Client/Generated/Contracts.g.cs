@@ -65,6 +65,9 @@ namespace GovUK.Dfe.ClamAV.Api.Client.Contracts
         [System.Text.Json.Serialization.JsonPropertyName("status")]
         public string Status { get; set; }
 
+        [System.Text.Json.Serialization.JsonPropertyName("version")]
+        public string Version { get; set; }
+
         public string ToJson()
         {
 

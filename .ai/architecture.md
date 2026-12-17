@@ -12,7 +12,7 @@ Client: `GovUK.Dfe.ClamAV.Api.Client` (NSwag) with `BearerTokenHandler` (secret 
 |------|------|
 | `Program.cs` | Config (appsettings → env → args), `MAX_FILE_SIZE_MB` request limit (default 200), Microsoft.Identity.Web JWT (`AzureAd` section), CoreLibs `AddApplicationAuthorization` (policy `CanRead`), Swagger + NSwag document, job store choice (Redis vs memory, warning when memory), `AddBackgroundServiceWithParallelism` (bounded in-process work channel), `JobCleanupService` |
 | `Endpoints/ScanEndpoints.cs` | `POST /scan` (sync multipart), `POST /scan/async` (multipart → 202), `POST /scan/async/url` (`{ url, isBase64 }` → 202), `GET /scan/async/{jobId}`, `GET /scan/jobs`; all `RequireAuthorization("CanRead")` |
-| `Endpoints/HealthEndpoints.cs` | `GET /healthz` anonymous, `GET /version` (auth) |
+| `Endpoints/HealthEndpoints.cs` | `GET /healthz` anonymous: `{ status: "ok", version }` with this API's build version (`AssemblyInformationalVersion`), no dependency calls, because the Docker `HEALTHCHECK` (with a separate `clamd` PING) and monitoring such as the FlexForms Ledger's ClamAV tile call it. `GET /version` (auth) gives the ClamAV engine version |
 | `Handlers/FileScanHandler.cs`, `UrlScanHandler.cs` | Validate, create job, enqueue work |
 | `Services/ScanProcessingService.cs` | Download (URL) to temp file, stream to `clamd` (`CLAMD_HOST` 127.0.0.1, `CLAMD_PORT` 3310, NClam), update job, always delete temp file |
 | `Services/ScanJobService.cs` / `RedisScanJobService.cs` | `IScanJobService` in memory / Redis (`ScanJobs:RedisKeyPrefix`, per environment e.g. `ClamAV:Test:Jobs:`) |

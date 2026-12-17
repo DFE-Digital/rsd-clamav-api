@@ -1,3 +1,4 @@
+using System.Reflection;
 using GovUK.Dfe.ClamAV.Models;
 using GovUK.Dfe.ClamAV.Services;
 
@@ -5,14 +6,18 @@ namespace GovUK.Dfe.ClamAV.Endpoints;
 
 public static class HealthEndpoints
 {
+    private static readonly string? ApiVersion =
+        typeof(HealthEndpoints).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion?.Split('+')[0];
+
     public static void MapHealthEndpoints(this IEndpointRouteBuilder app)
     {
-        // Healthz endpoint is open for k8s/monitoring tools
-        app.MapGet("/healthz", () => Results.Ok(new HealthResponse { Status = "ok" }))
+        // Open for container probes and monitoring (the Docker HEALTHCHECK, the FlexForms Ledger). Keep it cheap:
+        // it touches no dependency, so a Redis or clamd blip never restarts the container through this probe.
+        app.MapGet("/healthz", () => Results.Ok(new HealthResponse { Status = "ok", Version = ApiVersion }))
             .WithTags("Health")
             .Produces<HealthResponse>(200)
             .WithName("HealthCheck")
-            .WithDescription("Basic health check endpoint (No Auth Required)")
+            .WithDescription("Basic health check endpoint (No Auth Required). Returns the API's build version.")
             .AllowAnonymous();
 
         app.MapGet("/version", async (IClamAvInfoService clam) =>
