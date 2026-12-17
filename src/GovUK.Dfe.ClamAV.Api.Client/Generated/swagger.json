@@ -275,6 +275,33 @@
           "version": {
             "type": "string",
             "nullable": true
+          },
+          "definitions": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VirusDefinitions"
+              }
+            ]
+          }
+        }
+      },
+      "VirusDefinitions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "engineVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "signatureVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "signatureDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           }
         }
       },

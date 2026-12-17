@@ -73,6 +73,8 @@ builder.Services.AddOpenApiDocument(configure => { configure.Title = "ClamAv Api
 
 // Register services
 builder.Services.AddSingleton<IClamAvInfoService, ClamAvInfoService>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IVirusDefinitionsReader, VirusDefinitionsReader>();
 // Redis lets any replica answer a status poll and keeps jobs across restarts. Without it, jobs live in
 // this process only and the API must run as a single replica.
 var redisConnectionString = builder.Configuration.GetConnectionString("Redis");

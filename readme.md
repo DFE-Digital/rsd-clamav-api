@@ -1,4 +1,4 @@
-﻿# 🛡️ GovUK DfE ClamAV API Container
+# 🛡️ GovUK DfE ClamAV API Container
 
 A self-contained Dockerised antivirus scanning service built on **ClamAV** with a lightweight **.NET 10 HTTP API** and **Swagger UI**.
 
@@ -228,7 +228,7 @@ This will:
 
 | Method | Endpoint | Description |
 |:-------|:----------|:-------------|
-| `GET` | `/healthz` | Health check (anonymous): `{ "status": "ok", "version": "<API build version>" }`. Touches no dependency |
+| `GET` | `/healthz` | Health check (anonymous, always 200): `{ "status": "ok", "version": "<API build version>", "definitions": { "engineVersion", "signatureVersion", "signatureDate" } }`. Never touches Redis. `definitions` comes from clamd's `VERSION`, cached for 10 minutes with a 2-second timeout, and is left out when clamd does not answer, so the probe never fails because of clamd |
 | `GET` | `/version` | Returns ClamAV engine & database version |
 | `POST` | `/scan` | Upload a file to scan for viruses (synchronous - waits for results) |
 | `POST` | `/scan/async` | Upload a file for async scanning (returns job ID immediately) |

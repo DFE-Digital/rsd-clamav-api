@@ -68,6 +68,9 @@ namespace GovUK.Dfe.ClamAV.Api.Client.Contracts
         [System.Text.Json.Serialization.JsonPropertyName("version")]
         public string Version { get; set; }
 
+        [System.Text.Json.Serialization.JsonPropertyName("definitions")]
+        public VirusDefinitions Definitions { get; set; }
+
         public string ToJson()
         {
 
@@ -90,6 +93,45 @@ namespace GovUK.Dfe.ClamAV.Api.Client.Contracts
                 options.Converters.Add(converter);
 
             return System.Text.Json.JsonSerializer.Deserialize<HealthResponse>(data, options);
+
+        }
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.8.0.0 (NJsonSchema v11.6.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class VirusDefinitions
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("engineVersion")]
+        public string EngineVersion { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("signatureVersion")]
+        public string SignatureVersion { get; set; }
+
+        [System.Text.Json.Serialization.JsonPropertyName("signatureDate")]
+        public System.DateTime? SignatureDate { get; set; }
+
+        public string ToJson()
+        {
+
+            var options = new System.Text.Json.JsonSerializerOptions();
+
+            var converters = new System.Text.Json.Serialization.JsonConverter[] { new System.Text.Json.Serialization.JsonStringEnumConverter() };
+            foreach(var converter in converters)
+                options.Converters.Add(converter);
+
+            return System.Text.Json.JsonSerializer.Serialize(this, options);
+
+        }
+        public static VirusDefinitions FromJson(string data)
+        {
+
+            var options = new System.Text.Json.JsonSerializerOptions();
+
+            var converters = new System.Text.Json.Serialization.JsonConverter[] { new System.Text.Json.Serialization.JsonStringEnumConverter() };
+            foreach(var converter in converters)
+                options.Converters.Add(converter);
+
+            return System.Text.Json.JsonSerializer.Deserialize<VirusDefinitions>(data, options);
 
         }
     }
